@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Important Notice</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: Arial, Helvetica, sans-serif;
+    }
+
+    body {
+      height: 100vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      background: #0b0b0b;
+      color: white;
+      text-align: center;
+    }
+
+    h1 {
+      font-size: 3rem;
+      margin-bottom: 20px;
+      color: #ff4d4d;
+    }
+
+    p {
+      font-size: 1.4rem;
+      margin-bottom: 30px;
+      opacity: 0.85;
+    }
+
+    .countdown {
+      font-size: 2rem;
+      margin-bottom: 40px;
+      color: #ffd966;
+    }
+
+    a {
+      text-decoration: none;
+    }
+
+    .button {
+      background: red;
+      color: white;
+      font-size: 2.5rem;
+      padding: 35px 75px;
+      border-radius: 20px;
+      font-weight: bold;
+      box-shadow: 0 0 40px rgba(255, 0, 0, 0.7);
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .button:hover {
+      transform: scale(1.1);
+      box-shadow: 0 0 70px rgba(255, 0, 0, 1);
+      cursor: pointer;
+    }
+  </style>
+</head>
+<body>
+
+  <h1>⚠️ IMPORTANT NOTICE</h1>
+  <p>Please confirm to continue. This action is required.</p>
+  <div class="countdown">Redirecting in <span id="time">5</span> seconds...</div>
+
+  <a href="https://www.youtube.com/watch?v=dQw4w9WgXcQ" target="_blank">
+    <div class="button">CLICK HERE TO CONFIRM</div>
+  </a>
+
+  <script>
+    let timeLeft = 5;
+    const timeEl = document.getElementById('time');
+
+    const timer = setInterval(() => {
+      timeLeft--;
+      timeEl.textContent = timeLeft;
+
+      if (timeLeft <= 0) {
+        clearInterval(timer);
+        window.location.href = 'https://www.youtube.com/watch?v=dQw4w9WgXcQ';
+      }
+    }, 1000);
+  </script>
+
+</body>
+</html>
